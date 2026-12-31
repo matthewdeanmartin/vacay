@@ -34,6 +34,6 @@ cities = [{
         {"name": "Airport Hilton",
          "price": 87}
     ],
-    "fun": ["Children's Musuem", "Boardwalk", "Party with Biden"]
+    "fun": ["Children's Museum", "Boardwalk", "Party with Biden"]
 }
 ]

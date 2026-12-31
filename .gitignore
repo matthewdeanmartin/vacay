@@ -102,3 +102,14 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# IDEs
+.idea/
+.vscode/
+
+# Raw browser save the web game was recovered from
+/Vacay Lotto.htm
+/Vacay Lotto_files/

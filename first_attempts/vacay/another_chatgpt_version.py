@@ -5,6 +5,8 @@ The game revolves around the player trying to guess if he's pulled a near maximu
 after seeing a few samples.
 
 It is the classic optimal-stopping problem
+
+Run with: python -m vacay.another_chatgpt_version
 """
 import random
 
@@ -30,11 +32,17 @@ restaurants = {"New York City": ["Per Se", "Eleven Madison Park", "Le Bernardin"
                "Dallas": ["FT33", "The French Room", "Knife"],
                "San Jose": ["Manresa", "SingleThread", "Sons & Daughters"]}
 
+MAX_SCORE = max(
+    len(cities) * len(hotels[city]) * len(restaurants[city]) for city in cities
+)
+
+
 def generate_vacation():
     city = random.choice(cities)
     hotel = random.choice(hotels[city])
     restaurant = random.choice(restaurants[city])
-    return (city, hotel, restaurant)
+    return city, hotel, restaurant
+
 
 def score_vacation(vacation):
     city, hotel, restaurant = vacation
@@ -43,18 +51,25 @@ def score_vacation(vacation):
     restaurant_score = restaurants[city].index(restaurant) + 1
     return city_score * hotel_score * restaurant_score
 
-def play_game():
-    vacation = generate_vacation()
-    max_score = len(cities) * 3 * 3
-    score = score_vacation(vacation)
-    print("You're going on vacation to:")
-    print(f"City: {vacation[0]}")
-    print(f"Hotel: {vacation[1]}")
-    print(f"Restaurant: {vacation[2]}")
-    print(f"Score: {score}/{max_score}")
-    choice = input("Would you like to keep this vacation? (y/n) ")
-    if choice.lower() == "y":
-        print(f"You chose to keep your vacation! Your score is {score/max_score*100:.2f}% of the maximum score.")
-    else:
-        play_game()
 
+def play_game():
+    while True:
+        vacation = generate_vacation()
+        city, hotel, restaurant = vacation
+        score = score_vacation(vacation)
+        print("You're going on vacation to:")
+        print(f"City: {city}")
+        print(f"Hotel: {hotel}")
+        print(f"Restaurant: {restaurant}")
+        print(f"Score: {score}/{MAX_SCORE}")
+
+        choice = ""
+        while choice not in ("y", "n"):
+            choice = input("Would you like to keep this vacation? (y/n) ").strip().lower()
+        if choice == "y":
+            print(f"You chose to keep your vacation! Your score is {score / MAX_SCORE:.2%} of the maximum score.")
+            return
+
+
+if __name__ == "__main__":
+    play_game()

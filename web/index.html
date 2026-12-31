@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Vacay Lotto</title>
+    <meta
+      name="description"
+      content="A vacation-themed lotto scratcher with a hidden expected value. Keep taking trips, or stop while you're ahead?"
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/vacay/" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="title-card">
+        <h1>🏖️ Vacay Lotto 🎟️</h1>
+        <p class="subtitle">
+          Unknown expected value vacation-themed scratcher. You start with <strong>$10,000</strong>. Each trip
+          costs money and creates joy. Joy magically turns back into dollars. The trick is knowing when to
+          stop.
+        </p>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="stats">
+            <div class="stat">
+              <h2>💵 Bankroll</h2>
+              <div class="big" id="bankroll">$10,000</div>
+              <div class="tiny">If this hits zero, the vacation machine has defeated you.</div>
+            </div>
+            <div class="stat">
+              <h2>😊 Total Joy Earned</h2>
+              <div class="big" id="joyTotal">0</div>
+              <div class="tiny">Joy converts back into money at a 1:1 rate. Vacation economics.</div>
+            </div>
+            <div class="stat">
+              <h2>🧳 Trips Taken</h2>
+              <div class="big" id="tripCount">0</div>
+              <div class="tiny">Every press of “Take a Vacation” is one new gamble.</div>
+            </div>
+            <div class="stat">
+              <h2>🕵️ EV Hint Meter</h2>
+              <div class="big" id="hintLabel">murky</div>
+              <div class="meter"><div class="meter-fill" id="hintFill"></div></div>
+              <div class="tiny">
+                A fuzzy vibe, not a reveal. Higher suggests the machine feels generous lately.
+              </div>
+            </div>
+          </div>
+          <div class="scratcher" aria-hidden="true">
+            <div class="scratcher-body" id="scratcherBody">
+              <div class="scratch-cell">🗺️</div>
+              <div class="scratch-cell">💸</div>
+              <div class="scratch-cell">😊</div>
+              <div class="scratch-cell">🏖️</div>
+              <div class="scratch-cell">🎉</div>
+              <div class="scratch-cell">🏨</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="primary" id="playBtn">✈️ Take a Vacation</button
+            ><button class="secondary" id="stopBtn">🛑 Stop While Ahead</button
+            ><button class="warn" id="restartBtn">🔁 New Mystery Machine</button>
+          </div>
+          <div class="summary" id="summaryBox" role="status">
+            A fresh mystery machine appears. It might be kind. It might be cursed. It definitely wants you to
+            press the button.
+          </div>
+          <div class="game-over" id="gameOverBox" role="alert" hidden></div>
+          <div class="footer-note">
+            <span class="pill">Rule 1: money spent is bad</span
+            ><span class="pill">Rule 2: joy is money by magic</span
+            ><span class="pill">Rule 3: the only sure win may be not to play</span>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="trip-banner">
+            <div>
+              <div class="tiny">Current destination</div>
+              <div class="big" id="destination">Not traveling yet</div>
+            </div>
+            <div class="trip-emoji" id="destinationEmoji">🛋️</div>
+          </div>
+          <div class="log" id="log" tabindex="0" role="region" aria-label="Trip log">
+            <div class="entry">
+              🎰 A new mystery vacation machine hums to life. Its expected value is hidden from you.
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

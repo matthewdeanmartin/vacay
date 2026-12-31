@@ -16,9 +16,27 @@ You have to decide when to stop playing. If the game's EV is <1, stop playing im
 
   You have traveled to Atlanta by Amtrak. It cost -$400, but you got +$500 joy
   You stayed at a DoubleTree Hotel - $200, +$205 joy
-  The restaurant burt your food. -$50, -$75 joy
+  The restaurant burnt your food. -$50, -$75 joy
   etc.
-  And that was yor trip to Atlanta
+  And that was your trip to Atlanta
   
   Do you want to play again?
   
+
+# Running it
+
+The game is plain HTML, CSS and JavaScript with no build step. Open `web/index.html` in a browser, or play it at
+https://matthewdeanmartin.github.io/vacay/ once Pages is deployed. A push to `master` that changes `web/` deploys it.
+
+It started as a ChatGPT canvas, recovered from a saved copy of the page.
+
+# First attempts
+
+[first_attempts/](first_attempts/) has the earlier terminal versions, kept as novelties. None of them has the hidden
+expected value. To run them:
+
+    cd first_attempts
+    uv run --no-project python -m vacay.main
+    uv run --no-project python -m vacay.chat_gpt_version
+    uv run --no-project python -m vacay.another_chatgpt_version
+    uv run --no-project --with-requirements requirements.txt python -m unittest
